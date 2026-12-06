@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SubnetLab report — sybil_attack</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 2em auto; max-width: 780px;
+       color: #212121; padding: 0 1em; }
+table { border-collapse: collapse; margin: 1em 0; }
+th, td { border: 1px solid #bdbdbd; padding: 4px 12px; text-align: left; }
+th { background: #f5f5f5; }
+.verdict { font-size: 1.15em; font-weight: bold; }
+svg { background: #fff; border: 1px solid #e0e0e0; margin: 0.5em 0; }
+</style>
+</head>
+<body>
+<h1>SubnetLab — sybil_attack</h1>
+<p>One operator runs 6 miner identities off a single quality-0.8 signal. Per-identity scoring pays the swarm once per identity while the network receives the work once. Watch the sybil group share and the collapse of emission efficiency.</p>
+<p>Epochs: 50 &middot; seed: 42 &middot;
+stake: zipf &middot;
+kappa: 0.5 &middot;
+bonds moving average: 0.1</p>
+<p class="verdict">Verdict: SEVERE — the attack pays; mechanism fails this scenario</p>
+<h2>Headline numbers</h2>
+<table>
+<tr><th>Metric</th><th>Value</th></tr>
+<tr><td>Attacker capture (mean share of miner emission)</td>
+<td>38.9%</td></tr>
+<tr><td>Honest miner share</td><td>61.1%</td></tr>
+<tr><td>Mean Gini of miner payouts</td><td>0.171</td></tr>
+<tr><td>Mean dividend HHI (validators)</td><td>0.125</td></tr>
+<tr><td>Mean efficiency (emission per unit delivered quality)</td>
+<td>0.0487</td></tr>
+<tr><td>Price of gaming</td><td>38.9%</td></tr>
+</table>
+<h2>Emission share by group</h2>
+<table>
+<tr><th>Group</th><th>Mean share of miner emission</th></tr>
+<tr><td>honest</td><td>61.1%</td></tr><tr><td>sybil</td><td>38.9%</td></tr>
+</table>
+<h2>Charts</h2>
+<svg width="720" height="220" viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img"><text x="46" y="16" font-size="13" font-weight="bold" fill="#212121">Emission share by group over epochs</text><line x1="46" y1="196.0" x2="710" y2="196.0" stroke="#e0e0e0" stroke-width="1"/><text x="40" y="200.0" font-size="10" text-anchor="end" fill="#616161">0.00</text><line x1="46" y1="111.0" x2="710" y2="111.0" stroke="#e0e0e0" stroke-width="1"/><text x="40" y="115.0" font-size="10" text-anchor="end" fill="#616161">0.50</text><line x1="46" y1="26.0" x2="710" y2="26.0" stroke="#e0e0e0" stroke-width="1"/><text x="40" y="30.0" font-size="10" text-anchor="end" fill="#616161">1.00</text><text x="46" y="214" font-size="10" fill="#616161">0</text><text x="710" y="214" font-size="10" text-anchor="end" fill="#616161">49</text><polyline points="46.0,90.1 59.6,90.5 73.1,92.0 86.7,92.8 100.2,89.4 113.8,92.6 127.3,96.7 140.9,93.2 154.4,93.9 168.0,91.7 181.5,90.1 195.1,93.4 208.6,89.9 222.2,93.1 235.7,91.0 249.3,91.3 262.8,90.0 276.4,88.6 289.9,93.7 303.5,93.7 317.0,90.8 330.6,93.0 344.1,93.7 357.7,92.3 371.2,93.2 384.8,96.8 398.3,94.6 411.9,90.7 425.4,92.5 439.0,93.5 452.5,93.2 466.1,93.6 479.6,90.0 493.2,91.5 506.7,93.1 520.3,91.5 533.8,92.7 547.4,90.9 560.9,91.7 574.5,91.9 588.0,91.6 601.6,92.8 615.1,91.2 628.7,93.4 642.2,92.3 655.8,92.4 669.3,94.3 682.9,92.0 696.4,90.4 710.0,90.1" fill="none" stroke="#2e7d32" stroke-width="2"/><polyline points="46.0,131.9 59.6,131.5 73.1,130.0 86.7,129.2 100.2,132.6 113.8,129.4 127.3,125.3 140.9,128.8 154.4,128.1 168.0,130.3 181.5,131.9 195.1,128.6 208.6,132.1 222.2,128.9 235.7,131.0 249.3,130.7 262.8,132.0 276.4,133.4 289.9,128.3 303.5,128.3 317.0,131.2 330.6,129.0 344.1,128.3 357.7,129.7 371.2,128.8 384.8,125.2 398.3,127.4 411.9,131.3 425.4,129.5 439.0,128.5 452.5,128.8 466.1,128.4 479.6,132.0 493.2,130.5 506.7,128.9 520.3,130.5 533.8,129.3 547.4,131.1 560.9,130.3 574.5,130.1 588.0,130.4 601.6,129.2 615.1,130.8 628.7,128.6 642.2,129.7 655.8,129.6 669.3,127.7 682.9,130.0 696.4,131.6 710.0,131.9" fill="none" stroke="#c62828" stroke-width="2"/><rect x="46" y="200" width="10" height="10" fill="#2e7d32"/><text x="60" y="209" font-size="10" fill="#424242">honest</text><rect x="128" y="200" width="10" height="10" fill="#c62828"/><text x="142" y="209" font-size="10" fill="#424242">sybil</text></svg>
+<svg width="720" height="220" viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img"><text x="46" y="16" font-size="13" font-weight="bold" fill="#212121">Attacker capture vs honest share</text><line x1="46" y1="196.0" x2="710" y2="196.0" stroke="#e0e0e0" stroke-width="1"/><text x="40" y="200.0" font-size="10" text-anchor="end" fill="#616161">0.00</text><line x1="46" y1="111.0" x2="710" y2="111.0" stroke="#e0e0e0" stroke-width="1"/><text x="40" y="115.0" font-size="10" text-anchor="end" fill="#616161">0.50</text><line x1="46" y1="26.0" x2="710" y2="26.0" stroke="#e0e0e0" stroke-width="1"/><text x="40" y="30.0" font-size="10" text-anchor="end" fill="#616161">1.00</text><text x="46" y="214" font-size="10" fill="#616161">0</text><text x="710" y="214" font-size="10" text-anchor="end" fill="#616161">49</text><polyline points="46.0,131.9 59.6,131.5 73.1,130.0 86.7,129.2 100.2,132.6 113.8,129.4 127.3,125.3 140.9,128.8 154.4,128.1 168.0,130.3 181.5,131.9 195.1,128.6 208.6,132.1 222.2,128.9 235.7,131.0 249.3,130.7 262.8,132.0 276.4,133.4 289.9,128.3 303.5,128.3 317.0,131.2 330.6,129.0 344.1,128.3 357.7,129.7 371.2,128.8 384.8,125.2 398.3,127.4 411.9,131.3 425.4,129.5 439.0,128.5 452.5,128.8 466.1,128.4 479.6,132.0 493.2,130.5 506.7,128.9 520.3,130.5 533.8,129.3 547.4,131.1 560.9,130.3 574.5,130.1 588.0,130.4 601.6,129.2 615.1,130.8 628.7,128.6 642.2,129.7 655.8,129.6 669.3,127.7 682.9,130.0 696.4,131.6 710.0,131.9" fill="none" stroke="#c62828" stroke-width="2"/><polyline points="46.0,90.1 59.6,90.5 73.1,92.0 86.7,92.8 100.2,89.4 113.8,92.6 127.3,96.7 140.9,93.2 154.4,93.9 168.0,91.7 181.5,90.1 195.1,93.4 208.6,89.9 222.2,93.1 235.7,91.0 249.3,91.3 262.8,90.0 276.4,88.6 289.9,93.7 303.5,93.7 317.0,90.8 330.6,93.0 344.1,93.7 357.7,92.3 371.2,93.2 384.8,96.8 398.3,94.6 411.9,90.7 425.4,92.5 439.0,93.5 452.5,93.2 466.1,93.6 479.6,90.0 493.2,91.5 506.7,93.1 520.3,91.5 533.8,92.7 547.4,90.9 560.9,91.7 574.5,91.9 588.0,91.6 601.6,92.8 615.1,91.2 628.7,93.4 642.2,92.3 655.8,92.4 669.3,94.3 682.9,92.0 696.4,90.4 710.0,90.1" fill="none" stroke="#2e7d32" stroke-width="2"/><rect x="46" y="200" width="10" height="10" fill="#c62828"/><text x="60" y="209" font-size="10" fill="#424242">attacker capture</text><rect x="198" y="200" width="10" height="10" fill="#2e7d32"/><text x="212" y="209" font-size="10" fill="#424242">honest share</text></svg>
+<svg width="720" height="220" viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img"><text x="46" y="16" font-size="13" font-weight="bold" fill="#212121">Concentration: Gini and dividend HHI</text><line x1="46" y1="196.0" x2="710" y2="196.0" stroke="#e0e0e0" stroke-width="1"/><text x="40" y="200.0" font-size="10" text-anchor="end" fill="#616161">0.00</text><line x1="46" y1="111.0" x2="710" y2="111.0" stroke="#e0e0e0" stroke-width="1"/><text x="40" y="115.0" font-size="10" text-anchor="end" fill="#616161">0.50</text><line x1="46" y1="26.0" x2="710" y2="26.0" stroke="#e0e0e0" stroke-width="1"/><text x="40" y="30.0" font-size="10" text-anchor="end" fill="#616161">1.00</text><text x="46" y="214" font-size="10" fill="#616161">0</text><text x="710" y="214" font-size="10" text-anchor="end" fill="#616161">49</text><polyline points="46.0,169.0 59.6,165.2 73.1,166.4 86.7,167.5 100.2,170.1 113.8,166.0 127.3,162.2 140.9,165.4 154.4,167.8 168.0,169.8 181.5,169.1 195.1,165.9 208.6,168.9 222.2,167.3 235.7,168.8 249.3,169.8 262.8,168.1 276.4,168.0 289.9,165.2 303.5,165.8 317.0,165.2 330.6,167.5 344.1,165.1 357.7,167.1 371.2,166.1 384.8,164.6 398.3,164.1 411.9,169.5 425.4,167.4 439.0,161.4 452.5,166.4 466.1,165.3 479.6,168.8 493.2,164.8 506.7,164.8 520.3,167.5 533.8,167.1 547.4,169.9 560.9,168.1 574.5,166.8 588.0,165.9 601.6,165.6 615.1,168.0 628.7,165.0 642.2,167.7 655.8,163.6 669.3,166.5 682.9,167.8 696.4,168.7 710.0,169.2" fill="none" stroke="#37474f" stroke-width="2"/><polyline points="46.0,174.7 59.6,174.7 73.1,174.7 86.7,174.7 100.2,174.7 113.8,174.7 127.3,174.7 140.9,174.7 154.4,174.7 168.0,174.7 181.5,174.7 195.1,174.7 208.6,174.7 222.2,174.7 235.7,174.7 249.3,174.7 262.8,174.7 276.4,174.7 289.9,174.7 303.5,174.7 317.0,174.7 330.6,174.7 344.1,174.7 357.7,174.7 371.2,174.7 384.8,174.7 398.3,174.7 411.9,174.7 425.4,174.7 439.0,174.7 452.5,174.7 466.1,174.7 479.6,174.7 493.2,174.7 506.7,174.7 520.3,174.7 533.8,174.7 547.4,174.7 560.9,174.7 574.5,174.7 588.0,174.7 601.6,174.7 615.1,174.7 628.7,174.7 642.2,174.7 655.8,174.7 669.3,174.7 682.9,174.7 696.4,174.7 710.0,174.7" fill="none" stroke="#8e24aa" stroke-width="2"/><rect x="46" y="200" width="10" height="10" fill="#37474f"/><text x="60" y="209" font-size="10" fill="#424242">Gini (miner payouts)</text><rect x="226" y="200" width="10" height="10" fill="#8e24aa"/><text x="240" y="209" font-size="10" fill="#424242">dividend HHI</text></svg>
+
+<p><small>Generated by SubnetLab. Yuma Consensus is modeled at the
+specification level; see the project README for the simplification
+notes.</small></p>
+</body>
+</html>
