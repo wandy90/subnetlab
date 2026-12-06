@@ -1,5 +1,7 @@
 # SubnetLab
 
+![SubnetLab — Bittensor Subnet Incentive Simulator](assets/subnetlab-banner.png)
+
 **Stress-test your Bittensor subnet's incentive mechanism before mainnet
 money does it for you.**
 
